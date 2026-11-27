@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hands in the browser</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='8' height='8' fill='%234285F4'/><rect x='8' width='8' height='8' fill='%23EA4335'/><rect y='8' width='8' height='8' fill='%23FBBC04'/><rect x='8' y='8' width='8' height='8' fill='%2334A853'/></svg>">
+  <!--
+    Paste this whole file into CodePen's HTML panel and leave the CSS and JS
+    panels empty. Or open it from a page that can load a CDN script.
+    No install. The hand model downloads once from Google.
+  -->
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #4285F4;
+      --red: #EA4335;
+      --yellow: #FBBC04;
+      --green: #34A853;
+      --ink: #202124;
+      --paper: #F8F9FA;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Google Sans", "Product Sans", Arial, sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--blue);
+      color: #fff;
+      padding: 1rem 1.25rem 1.15rem;
+    }
+
+    .band {
+      display: flex;
+      height: 8px;
+      border-top: 8px solid var(--paper);
+    }
+
+    .band span { flex: 1; }
+    .band .blue { background: var(--blue); }
+    .band .red { background: var(--red); }
+    .band .yellow { background: var(--yellow); }
+    .band .green { background: var(--green); }
+
+    .wrap {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.28rem;
+      padding: 0.28rem 0.42rem;
+      background: #fff;
+      border-radius: 999px;
+    }
+
+    .dots i {
+      display: block;
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+    }
+
+    .dots .blue { background: var(--blue); }
+    .dots .red { background: var(--red); }
+    .dots .yellow { background: var(--yellow); }
+    .dots .green { background: var(--green); }
+
+    .gdg {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    h1 {
+      margin: 0.35rem 0 0;
+      font-size: 2.6rem;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .tagline {
+      margin: 0.35rem 0 0;
+      font-size: 1.2rem;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(0, 46rem) minmax(17rem, 22rem);
+      gap: 1.25rem 1.5rem;
+      align-items: start;
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.1rem 0 6rem;
+    }
+
+    article { min-width: 0; }
+
+    h2 {
+      margin: 1.6rem 0 0.45rem;
+      font-size: 1.85rem;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    article p { margin: 0 0 0.75rem; }
+
+    .chips { margin: 0.2rem 0 0.4rem; }
+
+    .chip {
+      display: inline-block;
+      margin: 0 0.4rem 0.4rem 0;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .chip.blue { background: var(--blue); }
+    .chip.red { background: var(--red); }
+    .chip.yellow { background: var(--yellow); color: var(--ink); }
+    .chip.green { background: var(--green); }
+
+    .callout {
+      margin: 0.4rem 0 0.9rem;
+      padding: 0.65rem 0.85rem;
+      background: #fff;
+      border-radius: 10px;
+      border-left: 8px solid var(--blue);
+    }
+
+    .callout.red { border-left-color: var(--red); }
+    .callout.yellow { border-left-color: var(--yellow); }
+    .callout.green { border-left-color: var(--green); }
+    .callout p { margin: 0; }
+
+    .camera-card {
+      position: sticky;
+      top: 0.75rem;
+      align-self: start;
+      z-index: 2;
+      order: 2;
+      padding: 0.75rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(32, 33, 36, 0.18);
+    }
+
+    .status {
+      margin: 0 0 0.55rem;
+      padding: 0.2rem 0.55rem;
+      background: var(--ink);
+      color: var(--yellow);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hint {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .hint:not(:empty) { margin: 0 0 0.5rem; }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 0 0 0.6rem;
+      padding: 0.5rem 0.8rem;
+      border: 0;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+
+    button:focus-visible,
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .frame { position: relative; }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--ink);
+      transform: scaleX(-1);
+    }
+
+    .stage video,
+    .stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage video {
+      object-fit: fill;
+      background: var(--ink);
+    }
+
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 1.15rem;
+    }
+
+    .placeholder[hidden] { display: none; }
+
+    .legend {
+      margin: 0.55rem 0 0;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      body { font-size: 1.2rem; }
+      h1 { font-size: 2.1rem; }
+      .page { grid-template-columns: 1fr; }
+      .camera-card { order: -1; top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="brand">
+        <span class="dots" aria-hidden="true">
+          <i class="blue"></i>
+          <i class="red"></i>
+          <i class="yellow"></i>
+          <i class="green"></i>
+        </span>
+        <span class="gdg">GDG</span>
+      </p>
+      <h1>Hands in the browser</h1>
+      <p class="tagline">A beginner workshop. The model runs in this tab.</p>
+    </div>
+  </header>
+  <div class="band" aria-hidden="true">
+    <span class="blue"></span>
+    <span class="red"></span>
+    <span class="yellow"></span>
+    <span class="green"></span>
+  </div>
+
+  <div class="page">
+    <article>
+      <p class="chips">
+        <span class="chip blue">Edge AI</span>
+        <span class="chip red">21 points</span>
+        <span class="chip yellow">Two ifs</span>
+        <span class="chip green">This page</span>
+      </p>
+
+      <h2>The model sits next to you</h2>
+      <p>This page is a short workshop for people who have not used a vision model before.</p>
+      <p>A small model looks at the camera and finds one hand. That work happens here, in the browser, on this computer.</p>
+      <p>People call that edge AI. The smart step runs at the edge, next to you, instead of on a server you never see.</p>
+      <p>The camera picture is not uploaded. The page does not ask for an API key.</p>
+      <p>You do not install anything. You open this file, allow the camera, and put a hand in the frame.</p>
+      <p>The first visit downloads the hand model once. Later visits can reuse that download from the browser cache.</p>
+      <p>The library is MediaPipe Tasks Vision. The task is the hand landmarker. It was built to find hands quickly on a laptop.</p>
+      <p>One hand is enough for today. The page asks the model for a single hand, then draws what it found.</p>
+
+      <div class="callout">
+        <p>Hold your index finger up or down and this article moves. The camera card stays put.</p>
+      </div>
+
+      <h2>Twenty-one hand points</h2>
+      <p>When the model sees a hand, it returns a list of 21 points. That list is the whole result you will read.</p>
+      <p>Point 0 is the wrist. It sits at the base of the hand, where the palm meets the arm.</p>
+      <p>The fingertips are 4, 8, 12, 16, and 20. Those are the thumb, index, middle, ring, and pinky.</p>
+      <p>The index finger is the one this workshop cares about. Its knuckle is point 5. Its tip is point 8.</p>
+      <p>Each point has an x and a y. Both numbers run from 0 to 1, across the camera picture.</p>
+      <p>x grows as you move to the right of the picture. You will barely use x today.</p>
+      <p>y grows as you move down the picture. Smaller y means higher on the screen. That part surprises people.</p>
+      <p>A fingertip above a knuckle has a smaller y than that knuckle. A fingertip below a knuckle has a larger y.</p>
+      <p>You can ignore z. The flat x and y pair is enough to tell pointing up from pointing down.</p>
+      <p>Yellow dots on the preview are those 21 points. White lines connect them so the hand is easy to see.</p>
+
+      <h2>You write two ifs</h2>
+      <p>The page already opens the camera and draws the points. Your job is two small functions.</p>
+      <p>isPointingUp asks one question. Is the index tip above its knuckle, and above the other fingertips?</p>
+      <p>The other fingers are not the driver. You do not score them. You only check that the index is the highest tip.</p>
+      <p>isPointingDown asks the matching question. Is the index tip below its knuckle, with the finger aimed down?</p>
+      <p>Each function returns true or false. There is no score and no machine learning step inside your code.</p>
+      <p>Under those functions, the page is a plain if. If pointing up is true, it scrolls up.</p>
+      <p>The call is window.scrollBy(0, -24). The second number is negative, so the page moves up.</p>
+      <p>A second if watches pointing down. That one calls window.scrollBy(0, 24), so the page moves down.</p>
+      <p>The if keeps running while you hold the pose. Let the hand relax, and the scrolling stops.</p>
+      <p>A flat open hand should not count. The middle finger is usually as high as the index, so the index is not leading.</p>
+
+      <div class="callout red">
+        <p>Two functions. Two ifs. Point 8 compared with point 5. That is the code you write.</p>
+      </div>
+
+      <h2>This page is what moves</h2>
+      <p>Those scroll calls move this article. They do not move Wikipedia. They do not move another tab.</p>
+      <p>There is no second website behind the demo. If the text is sliding, it is this workshop page.</p>
+      <p>Start near the top and point down, so you can see the paragraphs travel. Then point up to come back.</p>
+      <p>If you are already at the top, pointing up looks still. That is the browser, not a broken model. Point down first.</p>
+      <p>The camera preview is sticky. It stays in the corner while the article slides under it.</p>
+      <p>The status line stays with the camera. It says pointing up, pointing down, or pinch while that pose is held.</p>
+      <p>Before a pose matches, the status says show your hand. That means the camera is on and the model is waiting.</p>
+      <p>Yellow dots plus the words pointing up are the pair you want. Dots without those words means the hand is seen, but the if did not pass.</p>
+      <p>You can change 24 to a smaller number if the article feels too fast. You can raise it if the motion is hard to see.</p>
+      <p>The number is pixels per camera frame. It is not a special MediaPipe setting. It is ordinary page scrolling.</p>
+
+      <div class="callout yellow">
+        <p>Read this box, then point down. If this box moves, the gesture is scrolling this page.</p>
+      </div>
+
+      <h2>What the camera needs</h2>
+      <p>Click Start camera. The browser will ask for permission. Choose Allow.</p>
+      <p>If the status says allow the camera, the browser blocked it. Use the camera icon in the address bar, then click the button again.</p>
+      <p>If the status says show your hand and you see no yellow dots, the hand is not in the frame.</p>
+      <p>Put light on the palm. A bright window behind you hides the fingers, even when you can see them yourself.</p>
+      <p>Hold the hand in the middle, upright enough that the index can aim up or down. The preview is mirrored, so your left and right feel swapped.</p>
+      <p>Give the model a second on the first frame. After the dots appear, the ifs are reading live numbers.</p>
+
+      <h2>A pinch is the second gesture</h2>
+      <p>After the two pointing functions, there is an optional second gesture. You can paste it. You do not have to invent it.</p>
+      <p>A pinch is thumb tip 4 close to index tip 8. Close is a distance, in the same 0 to 1 space as x and y.</p>
+      <p>The cutoff has a name: PINCH_MAX_DISTANCE. It is 0.08. Under that, isPinch returns true.</p>
+      <p>The page checks the pinch before the pointing tests, so a pinch does not also scroll the article.</p>
+      <p>When a pinch starts, the page calls playPinchSound. That function plays one short beep with a Web Audio oscillator.</p>
+      <p>Hold the pinch and it does not beep again. Release, pinch again, and you get a second beep.</p>
+      <p>There is no audio file. The tone is created when the function runs. Speakers or headphones have to be on.</p>
+      <p>The Start camera click is what unlocks sound. Browsers ignore a tone that starts with no click.</p>
+      <p>If a real pinch never registers, try a slightly larger cutoff, such as 0.12. If it fires while the fingers are apart, try 0.05.</p>
+
+      <div class="callout green">
+        <p>Pointing scrolls. Pinch beeps once. Both read the same 21 points.</p>
+      </div>
+
+      <h2>Take this with you</h2>
+      <p>A model in the browser can hand you simple numbers. Your ifs decide what those numbers mean.</p>
+      <p>Today the numbers are 21 hand points, and the ifs scroll this article or play one beep.</p>
+      <p>The same shape works for other page actions later. The gesture functions can stay this small.</p>
+      <p>You did not train a model. You compared a few y values, and the page responded.</p>
+      <p>That is edge AI at beginner size: the model stays on the device, and the product logic is code you can read aloud.</p>
+      <p>When you close the tab, the camera stops. The picture was never sent anywhere.</p>
+      <p>If you want a next step, change one cutoff or one scroll distance, then test it with your hand still in the frame.</p>
+      <p>Keep the camera section as it is. The interesting part is the two functions and the ifs that call them.</p>
+      <p>Point up. This page moves up. Point down. This page moves down. Pinch. One beep.</p>
+      <p>That is the workshop.</p>
+    </article>
+
+    <aside class="camera-card">
+      <p id="status" class="status" role="status" aria-live="polite">loading the model</p>
+      <p id="hint" class="hint"></p>
+      <button id="start" type="button" disabled>Start camera</button>
+      <div class="frame" id="frame">
+        <div class="stage" id="stage">
+          <video id="camera" playsinline autoplay muted></video>
+          <canvas id="overlay"></canvas>
+        </div>
+        <p id="placeholder" class="placeholder">Camera is off</p>
+      </div>
+      <p class="legend">Point up scrolls this page up. Point down scrolls it down. Pinch plays one beep.</p>
+    </aside>
+  </div>
+
+  <script type="module">
+    import {
+      HandLandmarker,
+      FilesetResolver
+    } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs";
+
+    const WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm";
+    const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+
+    const statusEl = document.getElementById("status");
+    const hintEl = document.getElementById("hint");
+    const startButton = document.getElementById("start");
+    const placeholderEl = document.getElementById("placeholder");
+    const video = document.getElementById("camera");
+    const canvas = document.getElementById("overlay");
+    const ctx = canvas.getContext("2d");
+
+    // Same functions as gestures.js. Attendees edit isPointingUp and isPointingDown.
+
+    // Paste this into the gesture block. landmarks has 21 points.
+    // x and y are each from 0 to 1. Smaller y is higher in the picture.
+    // 0 wrist. Tips: 4 thumb, 8 index, 12 middle, 16 ring, 20 pinky.
+    // Index knuckle is 5.
+
+    const PINCH_MAX_DISTANCE = 0.08; // thumb tip to index tip
+
+    // True when the index finger points up.
+    // Tip 8 is above knuckle 5, and above the other fingertips.
+    // The other fingers are not the driver. The index has to be the highest tip.
+    function isPointingUp(landmarks) {
+      const indexTip = landmarks[8];
+      const indexKnuckle = landmarks[5];
+      const aboveKnuckle = indexTip.y < indexKnuckle.y;
+      const aboveThumb = indexTip.y < landmarks[4].y;
+      const aboveMiddle = indexTip.y < landmarks[12].y;
+      const aboveRing = indexTip.y < landmarks[16].y;
+      const abovePinky = indexTip.y < landmarks[20].y;
+      return aboveKnuckle && aboveThumb && aboveMiddle && aboveRing && abovePinky;
+    }
+
+    // True when the index finger points down.
+    // Tip 8 is below knuckle 5, and lower than the middle, ring, and pinky.
+    function isPointingDown(landmarks) {
+      const indexTip = landmarks[8];
+      const indexKnuckle = landmarks[5];
+      const belowKnuckle = indexTip.y > indexKnuckle.y;
+      const belowMiddle = indexTip.y > landmarks[12].y;
+      const belowRing = indexTip.y > landmarks[16].y;
+      const belowPinky = indexTip.y > landmarks[20].y;
+      return belowKnuckle && belowMiddle && belowRing && belowPinky;
+    }
+
+    // True when the thumb tip and the index tip are close together.
+    function isPinch(landmarks) {
+      const thumbTip = landmarks[4];
+      const indexTip = landmarks[8];
+      const dx = thumbTip.x - indexTip.x;
+      const dy = thumbTip.y - indexTip.y;
+      // Same 0 to 1 space as x and y. Under 0.08 means a pinch.
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      return distance < PINCH_MAX_DISTANCE;
+    }
+
+    // The Start camera click creates this, so later beeps are allowed.
+    let audioCtx = null;
+    let held = "none";
+
+    function primeAudio() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    // One short beep. A facilitator can point at this function.
+    // Called once when a pinch starts, not on every frame while it is held.
+    function playPinchSound() {
+      if (!audioCtx) return;
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.value = 0.1;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      osc.start(now);
+      osc.stop(now + 0.18);
+    }
+
+    // Pinch first, so a pinch does not also scroll.
+    // Pointing scrolls this page on every camera frame while the pose is held.
+    function applyGesture(landmarks) {
+      if (!landmarks) {
+        held = "none";
+        statusEl.textContent = "show your hand";
+        return;
+      }
+
+      if (isPinch(landmarks)) {
+        statusEl.textContent = "pinch";
+        if (held !== "pinch") playPinchSound();
+        held = "pinch";
+        return;
+      }
+
+      if (isPointingUp(landmarks)) {
+        statusEl.textContent = "pointing up";
+        window.scrollBy(0, -24);
+        held = "pointing up";
+        return;
+      }
+
+      if (isPointingDown(landmarks)) {
+        statusEl.textContent = "pointing down";
+        window.scrollBy(0, 24);
+        held = "pointing down";
+        return;
+      }
+
+      held = "none";
+      statusEl.textContent = "show your hand";
+    }
+
+    function fitCanvas() {
+      const pictureW = video.videoWidth;
+      const pictureH = video.videoHeight;
+      if (pictureW === 0 || pictureH === 0) return;
+      if (canvas.width !== pictureW) canvas.width = pictureW;
+      if (canvas.height !== pictureH) canvas.height = pictureH;
+    }
+
+    function drawHand(landmarks) {
+      const width = canvas.width;
+      const height = canvas.height;
+      ctx.clearRect(0, 0, width, height);
+      if (!landmarks || width === 0) return;
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = Math.max(4, Math.round(width / 140));
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      const edges = HandLandmarker.HAND_CONNECTIONS;
+      for (let i = 0; i < edges.length; i++) {
+        const start = landmarks[edges[i].start];
+        const end = landmarks[edges[i].end];
+        ctx.moveTo(start.x * width, start.y * height);
+        ctx.lineTo(end.x * width, end.y * height);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = "#FBBC04";
+      const radius = Math.max(6, Math.round(width / 80));
+      for (let i = 0; i < landmarks.length; i++) {
+        const point = landmarks[i];
+        ctx.beginPath();
+        ctx.arc(point.x * width, point.y * height, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    let landmarker = null;
+    let lastTime = -1;
+    let stamp = 0;
+    let looping = false;
+
+    function nextStamp() {
+      const now = performance.now();
+      if (now <= stamp) stamp = stamp + 1;
+      else stamp = now;
+      return stamp;
+    }
+
+    function frame() {
+      requestAnimationFrame(frame);
+      if (!landmarker || video.readyState < 2) return;
+      if (video.currentTime === lastTime) return;
+      lastTime = video.currentTime;
+
+      fitCanvas();
+      let landmarks = null;
+      try {
+        const results = landmarker.detectForVideo(video, nextStamp());
+        if (results.landmarks && results.landmarks.length > 0) {
+          landmarks = results.landmarks[0];
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      drawHand(landmarks);
+      applyGesture(landmarks);
+    }
+
+    function modelOptions(delegate) {
+      return {
+        baseOptions: {
+          modelAssetPath: MODEL_URL,
+          delegate: delegate
+        },
+        runningMode: "VIDEO",
+        numHands: 1
+      };
+    }
+
+    async function loadModel() {
+      const fileset = await FilesetResolver.forVisionTasks(WASM_URL);
+      try {
+        landmarker = await HandLandmarker.createFromOptions(fileset, modelOptions("GPU"));
+      } catch (err) {
+        console.error(err);
+        landmarker = await HandLandmarker.createFromOptions(fileset, modelOptions("CPU"));
+      }
+    }
+
+    async function startCamera() {
+      hintEl.textContent = "";
+      statusEl.textContent = "starting the camera";
+      startButton.disabled = true;
+      primeAudio();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: 640, height: 480 },
+          audio: false
+        });
+        video.srcObject = stream;
+        await video.play();
+        fitCanvas();
+        placeholderEl.hidden = true;
+        startButton.hidden = true;
+        statusEl.textContent = "show your hand";
+        if (!looping) {
+          looping = true;
+          requestAnimationFrame(frame);
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "allow the camera";
+        hintEl.textContent = "The browser blocked the camera. Allow it in the address bar, then click Start camera again.";
+        startButton.disabled = false;
+      }
+    }
+
+    startButton.addEventListener("click", startCamera);
+
+    loadModel().then(function () {
+      statusEl.textContent = "click Start camera";
+      startButton.disabled = false;
+    }).catch(function (err) {
+      console.error(err);
+      statusEl.textContent = "model did not load";
+      hintEl.textContent = "Check the network. The model downloads once from Google.";
+    });
+  </script>
+</body>
+</html>
