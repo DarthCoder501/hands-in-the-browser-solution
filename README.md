@@ -32,4 +32,3 @@ The first load downloads the hand model from Google. The camera picture stays in
 
 - [index.html](index.html) is the page. It opens the camera, draws the hand, and scrolls this page.
 - [gestures.js](gestures.js) holds `isPointingUp`, `isPointingDown`, and `isPinch`.
-- [run-of-show.md](run-of-show.md) is the facilitator script.
